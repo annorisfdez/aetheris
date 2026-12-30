@@ -21,7 +21,6 @@
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="#visual-panel-by-panel-tour"><strong>Visual Tour</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#unlock-full-private-repository-access-with-solana-sol"><strong>Unlock Full Repo (SOL)</strong></a>
 </p>
 
 <p align="center">
@@ -143,12 +142,6 @@ Building an AI automation setup for a clinic, e-commerce brand, agency, or engin
 
 ![Aetheris Project and Client Bundle Builder](./assets/screenshots/05-bundle-builder.png)
 
----
-
-### 6. Full License & Solana (`SOL`) Contribution Gate
-In the **Public Preview Edition**, full prompts are redacted (`[LOCKED]`) and exports/edits are gated (`HTTP 402`). Clicking **Full License (`SOL`)** opens the built-in Solana contribution modal with one-click address copy and Solana Pay deep linking.
-
-![Aetheris Full License Solana SOL Modal](./assets/screenshots/06-sol-license.png)
 
 ---
 
@@ -244,26 +237,6 @@ Press **`⌘K`** for the Command Palette, **`1`–`7`** to jump between tabs, or
 | Live Agent Playground & MCP/Hook Switches | Preview Mode | **Full Production Prompts** |
 | Private GitHub Repository Download Access | No | **Yes — Full Private Repo Access** |
 
----
-
-## Unlock Full Private Repository Access with Solana (`SOL`)
-
-Contribute in **Solana (`SOL`)** to unlock **full access to the Private Repository (`aetheris-pro`)**, all **77 complete agents**, **328 full skills**, **Bundle Builder downloads**, and commercial usage rights:
-
-<p align="center">
-  <img src="./assets/sol-qr.png" alt="Receive SOL QR Code" width="210" />
-</p>
-
-- **Network:** Solana (`SOL`) only
-- **Official SOL Wallet Address:**  
-  `3HvUMCUSSHEdtA35UuD4J7mbgpTxJ7LgT2X7GfdzvBdm`
-- **Solana Pay Link:**  
-  `solana:3HvUMCUSSHEdtA35UuD4J7mbgpTxJ7LgT2X7GfdzvBdm?label=Aetheris%20Full%20License`
-
-**Activation in 3 steps:**
-1. Send your **SOL** contribution on the Solana network to `3HvUMCUSSHEdtA35UuD4J7mbgpTxJ7LgT2X7GfdzvBdm`.
-2. Keep your **Solana Transaction Signature (`TX Hash`)** and your **GitHub username**.
-3. Once verified, your GitHub account is granted collaborator access to **`annoris/aetheris-pro`** for full download access.
 
 ---
 

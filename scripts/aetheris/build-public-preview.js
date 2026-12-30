@@ -15,7 +15,6 @@ const { renderHTML } = require('./template');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'dist-public-preview');
-const SOL_ADDRESS = '3HvUMCUSSHEdtA35UuD4J7mbgpTxJ7LgT2X7GfdzvBdm';
 
 const LOCKED_FOOTER = [
   '',
@@ -25,8 +24,6 @@ const LOCKED_FOOTER = [
   'This is the **Public Preview Edition** of Aetheris.',
   'Full system prompts, production workflows, and repository downloads are reserved for licensed contributors.',
   '',
-  `- **Contribute with Solana (SOL):** \`${SOL_ADDRESS}\``,
-  `- **Solana Pay:** \`solana:${SOL_ADDRESS}?label=Aetheris%20Full%20License\``,
   '- See `LICENSING.md` for full license activation & private repository access.',
   '',
 ].join('\n');
@@ -76,7 +73,7 @@ function buildPublicPreview() {
   );
   fs.writeFileSync(path.join(OUT, 'scripts', 'aetheris-web.js'), previewEntry, 'utf8');
 
-  // 2. Copy brand & QR assets
+  // 2. Copy brand assets
   copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
 
   // 3. Copy REDACTED/PREVIEW agents, skills, commands, and rules
@@ -98,7 +95,7 @@ function buildPublicPreview() {
   const previewPkg = {
     name: 'aetheris-preview',
     version: '4.0.0',
-    description: 'Aetheris — AI Automation Platform (Public Preview Edition). Contribute in SOL for Full Licensed Repository access.',
+    description: 'Aetheris — AI Automation Platform (Public Preview Edition).',
     license: 'SEE LICENSE IN LICENSING.md',
     scripts: {
       start: 'AETHERIS_EDITION=preview node scripts/aetheris-web.js',
@@ -113,12 +110,11 @@ function buildPublicPreview() {
   let staticHtml = renderHTML(previewData, { port: 4820, edition: 'preview' });
   staticHtml = staticHtml
     .replaceAll('src="/brand-logo.png"', 'src="./assets/brand-logo.png"')
-    .replaceAll('src="/sol-qr.png"', 'src="./assets/sol-qr.png"')
     .replaceAll('src="/avatar.png"', 'src="./assets/aetheris-avatar.png"')
     // On static GitHub Pages (no Node backend), resolve /api/item & /api/playground/run locally from embedded preview data
     .replace(
       "fetch('/api/item?type=' + encodeURIComponent(type) + '&name=' + encodeURIComponent(name))",
-      "Promise.resolve({ ok: true, json: () => Promise.resolve({ content: (type==='agents' ? (AGENTS.find(x=>(x.f===name||x.n===name))||{}).b : type==='skills' ? (SKILLS.find(x=>x.n===name)||{}).b : (COMMANDS.find(x=>(x.f===name||x.n==='/'+name))||{}).b) || 'Preview locked. Contribute in SOL for full prompt.' }) })"
+      "Promise.resolve({ ok: true, json: () => Promise.resolve({ content: (type==='agents' ? (AGENTS.find(x=>(x.f===name||x.n===name))||{}).b : type==='skills' ? (SKILLS.find(x=>x.n===name)||{}).b : (COMMANDS.find(x=>(x.f===name||x.n==='/'+name))||{}).b) || 'Preview locked. Full prompt available in the full edition.' }) })"
     )
     .replace(
       "fetch('/api/playground/status')",
@@ -126,7 +122,7 @@ function buildPublicPreview() {
     )
     .replace(
       "fetch('/api/playground/run', {",
-      "Promise.resolve({ ok: true, json: () => Promise.resolve({ provider: 'preview-mode', model: 'aetheris-preview', reply: 'Public Preview Mode (GitHub Pages):\\nSelected agent: ' + agentName + '\\nInput: ' + msg + '\\n\\nContribute in SOL (3HvUMCUSSHEdtA35UuD4J7mbgpTxJ7LgT2X7GfdzvBdm) to unlock the Full Local Private Repository with live Ollama / OpenAI / Anthropic execution.' }) }); if (false) fetch('/api/playground/run', {"
+      "Promise.resolve({ ok: true, json: () => Promise.resolve({ provider: 'preview-mode', model: 'aetheris-preview', reply: 'Public Preview Mode (GitHub Pages):\\nSelected agent: ' + agentName + '\\nInput: ' + msg + '\\n\\nRun locally with Node.js for live Ollama / OpenAI / Anthropic execution.' }) }); if (false) fetch('/api/playground/run', {"
     );
   fs.writeFileSync(path.join(OUT, 'index.html'), staticHtml, 'utf8');
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '', 'utf8');
@@ -138,4 +134,4 @@ if (require.main === module) {
   buildPublicPreview();
 }
 
-module.exports = { buildPublicPreview, SOL_ADDRESS };
+module.exports = { buildPublicPreview };

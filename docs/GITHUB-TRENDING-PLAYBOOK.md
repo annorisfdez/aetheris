@@ -2,7 +2,6 @@
 
 **Repository:** `https://github.com/annoris/aetheris`  
 **Live Interactive Demo:** `https://annoris.github.io/aetheris/`  
-**Official SOL License Wallet:** `3HvUMCUSSHEdtA35UuD4J7mbgpTxJ7LgT2X7GfdzvBdm`
 
 ---
 
@@ -31,7 +30,7 @@ Complete every item before posting a single link:
 - [ ] **Repository Topics:** Add `ai-agents`, `local-first`, `ollama`, `llm`, `prompt-engineering`, `developer-tools`, `mcp`, `self-hosted`, `nodejs`, `automation`
 - [ ] **Social Preview Image:** Upload a crisp 1280x640 preview image in **Settings → General → Social preview** so links on X, Reddit, and Slack render cleanly.
 - [ ] **Clean-Clone Smoke Test:** Run a fresh `git clone https://github.com/annoris/aetheris.git && cd aetheris && npm start` and verify `http://127.0.0.1:4820` loads cleanly with zero errors.
-- [ ] **Live Demo Verification:** Open `https://annoris.github.io/aetheris/` in an incognito window on desktop and mobile; verify `⌘K`, tabs, Playground Dry-Run, and SOL modal.
+- [ ] **Live Demo Verification:** Open `https://annoris.github.io/aetheris/` in an incognito window on desktop and mobile; verify `⌘K`, tabs, and Playground Dry-Run.
 - [ ] **CI Validation Check:** Confirm `node scripts/ci/validate-agents.js` exits `0` (`Validated 77 agent files`).
 - [ ] **Create a GitHub Release (`v4.0.0`):** Tag the launch commit with concise release notes and a link to the Live Demo.
 
@@ -47,11 +46,11 @@ Complete every item before posting a single link:
 | **09:00** | **X / Twitter** | Visual hook with `assets/aetheris-demo.gif` + Live Demo link | Post 1-tweet demo + 3-tweet technical thread. Reply with repo & demo links. |
 | **09:30** | **r/LocalLLaMA** | Local Ollama (`127.0.0.1:11434`) Playground + offline Dry-Run token inspector + zero telemetry | Post text+demo walkthrough tailored to local LLM builders. |
 | **10:30** | **r/selfhosted** | Zero-Docker Node.js Control Plane on `127.0.0.1:4820`, plain files on disk, full ownership | Post self-hosted comparison & setup guide (no marketing fluff). |
-| **11:30** | **r/SideProject** | Builder story + interactive GitHub Pages preview (`https://annoris.github.io/aetheris/`) | Post honest breakdown of Public Preview vs. Full Licensed Repo (SOL). |
+| **11:30** | **r/SideProject** | Builder story + interactive GitHub Pages preview (`https://annoris.github.io/aetheris/`) | Post honest breakdown of Public Preview vs. Full Licensed Repo. |
 | **13:00** | **r/webdev** | Fast local Control Plane UI, `⌘K` Command Palette, 60 FPS 3D companion avatar, keyboard-first UX | Share technical UX & Node.js local server architecture. |
 | **14:30** | **Dev.to** | Deep-dive tutorial with Mermaid diagram and panel screenshots | Publish technical article linking to both the Live Demo and GitHub repo. |
 
-**Launch Day Golden Rule:** Stay online for **4+ hours after 08:30 EST**. Reply to every technical question honestly, admit trade-offs openly (including the Public Preview vs. Full SOL repo split), and fix any valid bug reports immediately.
+**Launch Day Golden Rule:** Stay online for **4+ hours after 08:30 EST**. Reply to every technical question honestly, admit trade-offs openly (including the Public Preview vs. Full repo split), and fix any valid bug reports immediately.
 
 ---
 
@@ -234,6 +233,6 @@ Complete every item before posting a single link:
 
 ## 4. Community Reply Principles (Maximize Star Conversion)
 
-1. **Lead with engineering honesty:** If someone asks about the Public Preview vs. Full Licensed (`SOL`) split, answer directly and link to `LICENSING.md` — developers respect transparency and reject evasive marketing.
+1. **Lead with engineering honesty:** If someone asks about the Public Preview vs. Full Licensed split, answer directly and link to `LICENSING.md` — developers respect transparency and reject evasive marketing.
 2. **Turn feedback into commits:** When a commenter spots an edge case or UX improvement, open an issue or push a fix the same day and reply with the commit link.
 3. **Never ask for stars explicitly on HN or Reddit:** Asking for upvotes or stars violates community norms and hurts trust. Let the Live Demo (`https://annoris.github.io/aetheris/`) and the 3-second local setup earn the star organically.

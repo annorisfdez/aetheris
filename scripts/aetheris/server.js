@@ -86,15 +86,6 @@ function createPlatformServer({
       return sendJson(res, 400, { error: 'Bad request' });
     }
 
-    if (url.pathname === '/sol-qr.png') {
-      const qrPath = path.join(root, 'assets', 'sol-qr.png');
-      if (fs.existsSync(qrPath)) {
-        res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'no-cache' });
-        return fs.createReadStream(qrPath).pipe(res);
-      }
-      return sendJson(res, 404, { error: 'QR not found' });
-    }
-
     if (url.pathname === '/avatar.png') {
       const avatarPath = path.join(root, 'assets', 'aetheris-avatar.png');
       if (fs.existsSync(avatarPath)) {
@@ -137,7 +128,7 @@ function createPlatformServer({
     const isPreview = String(process.env.AETHERIS_EDITION || 'full').toLowerCase() === 'preview';
 
     if (url.pathname === '/api/item/save' && req.method === 'POST') {
-      if (isPreview) return sendJson(res, 402, { error: 'Full License required. Contribute in SOL to unlock editing and downloads.' });
+      if (isPreview) return sendJson(res, 402, { error: 'Editing and downloads are disabled in Preview Edition.' });
       try {
         const body = await readJsonBody(req);
         const result = saveItem(root, body);
@@ -148,7 +139,7 @@ function createPlatformServer({
     }
 
     if (url.pathname === '/api/item/delete' && req.method === 'POST') {
-      if (isPreview) return sendJson(res, 402, { error: 'Full License required. Contribute in SOL to unlock.' });
+      if (isPreview) return sendJson(res, 402, { error: 'This action is disabled in Preview Edition.' });
       try {
         const body = await readJsonBody(req);
         const result = deleteItem(root, body);
@@ -177,7 +168,7 @@ function createPlatformServer({
     }
 
     if (url.pathname === '/api/bundle/export' && req.method === 'POST') {
-      if (isPreview) return sendJson(res, 402, { error: 'Downloads are locked in Preview Edition. Contribute in SOL to unlock the Full Licensed Repository.' });
+      if (isPreview) return sendJson(res, 402, { error: 'Downloads are disabled in Preview Edition.' });
       try {
         const body = await readJsonBody(req);
         return sendJson(res, 200, buildBundle(root, body));

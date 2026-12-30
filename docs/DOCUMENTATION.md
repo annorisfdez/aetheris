@@ -12,7 +12,7 @@ scripts/
     ├── loaders.js                  # Disk loaders for agents, skills, commands, rules, MCPs, hooks
     ├── actions.js                  # CRUD save/delete, MCP/Hook toggles, Bundle Builder, Playground
     ├── server.js                   # HTTP server, edition license gate (full vs preview), API routes
-    ├── template.js                 # Modern minimalist UI, 60 FPS 3D mascot, Workbench, SOL modal
+    ├── template.js                 # Modern minimalist UI, 60 FPS 3D mascot, Workbench
     └── build-public-preview.js     # Generates the locked Public Preview Edition (dist-public-preview/)
 
 agents/                             # 75 specialized AI agent definitions (.md)
@@ -21,7 +21,7 @@ commands/                           # 99 slash commands (.md)
 rules/                              # 22 language/stack rule sets
 hooks/                              # Event-driven automation hooks (hooks.json)
 mcp-configs/ & .mcp.json            # MCP server connector configurations
-assets/                             # brand-logo.png, sol-qr.png, aetheris-avatar.png
+assets/                             # brand-logo.png, aetheris-avatar.png
 ```
 
 ---
@@ -47,7 +47,7 @@ assets/                             # brand-logo.png, sol-qr.png, aetheris-avata
 
 ### D. Project & Client Bundle Builder (`Workspace → Bundle Builder`)
 - Select any combination of **Agents**, **Skills**, and **Rule Sets**, name the project, and click **`Export Bundle (.json)`** to download a ready-to-deploy `.aetheris.json` package.
-- **Locked in Preview Edition:** Returns `HTTP 402` and prompts the **Solana (`SOL`) Full License** modal.
+- **Locked in Preview Edition:** Returns `HTTP 402` (disabled in Preview Edition).
 
 ### E. Interactive 60 FPS 3D Mascot & Keyboard Shortcuts
 - **60 FPS Canvas Companion:** Waves hello on load, tracks cursor in 3D parallax, blinks, talks with speech bubble, and responds to **`Wave Hi`**, **`Dance`**, **`Chat`**, and drag-and-drop.
@@ -61,7 +61,6 @@ assets/                             # brand-logo.png, sol-qr.png, aetheris-avata
 |---|---|---|---|
 | `GET` | `/` | Renders Aetheris Control Plane UI | Allowed (Preview Mode) |
 | `GET` | `/brand-logo.png` | Serves official Aetheris emblem | Allowed |
-| `GET` | `/sol-qr.png` | Serves official Solana (SOL) QR code | Allowed |
 | `GET` | `/api/data` | Returns agents, skills, commands, rules, MCPs, hooks | Redacted previews |
 | `GET` | `/api/item?type=&name=` | Returns prompt content for an item | Redacted preview |
 | `POST` | `/api/item/save` | Creates or updates an item on disk | **Locked (`402`)** |
@@ -77,7 +76,7 @@ assets/                             # brand-logo.png, sol-qr.png, aetheris-avata
 
 ## 4. Publishing Two GitHub Repositories (Public Preview + Private Full)
 
-To protect your full codebase so only **SOL contributors** can download the complete repository:
+To separate the public preview from the private full codebase:
 
 1. **Create two repositories on GitHub:**
    - **Private repo (Full Licensed Edition):** `aetheris-pro` (**Visibility: Private**)
@@ -94,5 +93,5 @@ To protect your full codebase so only **SOL contributors** can download the comp
    git remote add origin https://github.com/<YOUR_GITHUB_USER>/aetheris-preview.git
    git push -u origin main
    ```
-4. **Granting Contributor Access:**
-   - When a user contributes in **SOL** to `3HvUMCUSSHEdtA35UuD4J7mbgpTxJ7LgT2X7GfdzvBdm` and shares their Solana TX signature, add their GitHub username as a collaborator on your **Private `aetheris-pro`** repository so they can clone/download the full edition.
+4. **Granting Access:**
+   - Add approved collaborators to your **Private `aetheris-pro`** repository so they can clone/download the full edition.

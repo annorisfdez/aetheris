@@ -1,7 +1,7 @@
 {
   "name": "aetheris-preview",
   "version": "4.0.0",
-  "description": "Aetheris — AI Automation Platform (Public Preview Edition). Contribute in SOL for Full Licensed Repository access.",
+  "description": "Aetheris — AI Automation Platform (Public Preview Edition).",
   "license": "SEE LICENSE IN LICENSING.md",
   "scripts": {
     "start": "AETHERIS_EDITION=preview node scripts/aetheris-web.js",

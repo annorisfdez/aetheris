@@ -1177,10 +1177,6 @@ function renderHTML(data, { port = DEFAULT_PORT, edition = 'full' } = {}) {
         <span class="nav-it-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Bundle Builder</span></span>
         <span class="ct">ZIP</span>
       </button>
-      <button class="nav-it" onclick="openLicenseModal()">
-        <span class="nav-it-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Full License</span></span>
-        <span class="ct" style="color:var(--accent)">SOL</span>
-      </button>
     </div>
 
     <div class="nav-group" id="pins-group" style="display:none">
@@ -1264,33 +1260,6 @@ function renderHTML(data, { port = DEFAULT_PORT, edition = 'full' } = {}) {
   </div>
 </div>
 
-<div class="modal-backdrop" id="license-bg" onclick="if(event.target===this)closeLicenseModal()">
-  <div class="cmd-modal" style="max-width:520px">
-    <div class="cmd-modal-head">
-      <span style="font-size:14px;font-weight:600;flex:1">Aetheris Full License — Contribute with Solana (SOL)</span>
-      <span class="kbd">ESC</span>
-    </div>
-    <div style="padding:18px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
-      <div style="font-size:12.5px;color:var(--text-2);line-height:1.55">
-        Unlock the <strong>Full Private Repository</strong>, all <strong>75 untruncated AI agents</strong>, <strong>328 complete skills</strong>, <strong>Bundle Builder exports</strong>, and commercial usage rights by contributing in <strong>SOL (Solana network)</strong>.
-      </div>
-      <div style="background:#FFFFFF;padding:10px;border-radius:14px;border:1px solid var(--border-hover)">
-        <img src="/sol-qr.png" alt="Solana SOL Receive QR" style="width:176px;height:176px;object-fit:contain;display:block;border-radius:8px">
-      </div>
-      <div style="width:100%;background:var(--bg-subtle);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:var(--mono);font-size:11.5px;word-break:break-all;color:var(--text)">
-        3HvUMCUSSHEdtA35UuD4J7mbgpTxJ7LgT2X7GfdzvBdm
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%">
-        <button class="btn-primary" onclick="copy('3HvUMCUSSHEdtA35UuD4J7mbgpTxJ7LgT2X7GfdzvBdm',this)">Copy SOL Address</button>
-        <a class="btn-ghost" style="text-decoration:none" href="solana:3HvUMCUSSHEdtA35UuD4J7mbgpTxJ7LgT2X7GfdzvBdm?label=Aetheris%20Full%20License">Open in Solana Wallet</a>
-      </div>
-      <div style="font-size:11px;color:var(--text-3)">
-        Only send <strong>SOL</strong> on the <strong>Solana network</strong>. After contributing, share your TX signature to receive Private GitHub Repository access.
-      </div>
-    </div>
-  </div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1303,10 +1272,6 @@ const HOOKS = ${ho};
 const L = ${ll};
 const LANG_KEYS = ${lc};
 const EDITION = ${ed};
-const SOL_WALLET = '3HvUMCUSSHEdtA35UuD4J7mbgpTxJ7LgT2X7GfdzvBdm';
-
-function openLicenseModal() { document.getElementById('license-bg').classList.add('show'); }
-function closeLicenseModal() { document.getElementById('license-bg').classList.remove('show'); }
 
 let lang = 'en';
 let palIdx = -1;
@@ -2088,8 +2053,7 @@ function renderBundleBuilder() {
 
 function exportClientBundle() {
   if (EDITION === 'preview') {
-    toast('Full License required to download bundles');
-    openLicenseModal();
+    toast('Bundle downloads are disabled in Preview Edition');
     return;
   }
   const projectName = (document.getElementById('bn-name').value || 'aetheris-bundle').trim();
@@ -2334,11 +2298,9 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     const pOpen = document.getElementById('palette-bg').classList.contains('show');
     const sOpen = document.getElementById('shortcuts-bg').classList.contains('show');
-    const lOpen = document.getElementById('license-bg').classList.contains('show');
     const cOpen = document.getElementById('create-bg').classList.contains('show');
     if (pOpen) closePalette();
     else if (sOpen) closeShortcuts();
-    else if (lOpen) closeLicenseModal();
     else if (cOpen) closeCreateModal();
     else if (location.hash) location.hash = '';
     return;
