@@ -1,217 +1,98 @@
-<p align="center">
-  <img src="./assets/brand-logo.png" alt="Aetheris Logo" width="76" />
-</p>
+<div align="center">
+  <img src="./assets/brand-logo.png" alt="Aetheris Logo" width="84" />
 
-<h1 align="center">Aetheris v4.0 — Local-First AI Automation Platform</h1>
+  <h1>Aetheris v4.0 — Local-First AI Automation Control Plane</h1>
 
-<p align="center">
-  <strong>77 Specialized AI Agents · 328 Workflow Skills · 99 Slash Commands · 22 Rule Sets · Live Playground · 1-Click Client Bundles</strong><br/>
-  Run your entire AI engineering &amp; business automation command center locally on <code>http://127.0.0.1:4820</code> — zero Docker, zero telemetry, zero monthly SaaS fees.
-</p>
+  <p>
+    <strong>A private, local-first AI workspace uniting 77 specialized agents, 328 workflow skills, 99 slash commands, 22 rule sets, a live prompt workbench, an interactive playground, and one-click client bundle exports.</strong>
+  </p>
 
-<p align="center">
-  <a href="https://annorisfdez.github.io/aetheris/"><img src="https://img.shields.io/badge/%F0%9F%9A%80_LAUNCH_LIVE_DEMO-annorisfdez.github.io%2Faetheris-10B981?style=for-the-badge&logo=githubpages&logoColor=white&labelColor=0F172A" alt="Launch Live Demo" /></a>
-  <a href="https://github.com/annorisfdez/aetheris/stargazers"><img src="https://img.shields.io/github/stars/annoris/aetheris?style=for-the-badge&color=F59E0B&labelColor=0F172A" alt="GitHub Stars" /></a>
-</p>
+  <p>
+    <a href="https://annorisfdez.github.io/aetheris/">
+      <img src="https://img.shields.io/badge/Live%20Demo-annorisfdez.github.io%2Faetheris-10B981?style=for-the-badge&labelColor=0F172A" alt="Live Demo" />
+    </a>
+    &nbsp;
+    <a href="https://github.com/annorisfdez/aetheris">
+      <img src="https://img.shields.io/badge/GitHub-annorisfdez%2Faetheris-F59E0B?style=for-the-badge&labelColor=0F172A" alt="GitHub Repository" />
+    </a>
+  </p>
 
-<p align="center">
-  <a href="https://annorisfdez.github.io/aetheris/"><strong>▶ Live Interactive Demo</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#quick-start-3-seconds"><strong>Quick Start</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#visual-panel-by-panel-tour"><strong>Visual Tour</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-</p>
+  <p>
+    <img src="https://img.shields.io/badge/Node.js-%3E%3D%2018-0F172A?style=for-the-badge&logo=nodedotjs&logoColor=10B981" alt="Node.js" />
+    <img src="https://img.shields.io/badge/Local--First-127.0.0.1%3A4820-10B981?style=for-the-badge&labelColor=0F172A" alt="Local-First" />
+    <img src="https://img.shields.io/badge/Models-Ollama%20%7C%20OpenAI%20%7C%20Claude-F59E0B?style=for-the-badge&labelColor=0F172A" alt="Multi-Provider" />
+    <img src="https://img.shields.io/badge/Zero%20Docker-Instant%20Start-0F172A?style=for-the-badge&logoColor=FFFFFF" alt="Zero Docker" />
+  </p>
+</div>
 
-<p align="center">
-  <code>Node.js &gt;= 18</code> &nbsp;·&nbsp; <code>Zero External Requests</code> &nbsp;·&nbsp; <code>100% Local-First</code> &nbsp;·&nbsp; <code>Ollama / OpenAI / Anthropic Ready</code> &nbsp;·&nbsp; <code>SOL Licensed</code>
-</p>
+---
 
-<p align="center">
+<div align="center">
   <a href="https://annorisfdez.github.io/aetheris/">
-    <img src="./assets/aetheris-demo.gif" alt="Aetheris v4.0 Live Product Demo" width="900" />
+    <img src="./assets/aetheris-demo.gif" alt="Aetheris v4.0 live workspace walkthrough" width="100%" />
   </a>
-</p>
+  <br />
+  <sub><em>Live Control Plane preview — <a href="https://annorisfdez.github.io/aetheris/">open the interactive demo</a>.</em></sub>
+</div>
 
 ---
 
-## Why Aetheris?
+## What It Does
 
-Teams, AI agencies, and Small & Medium Businesses (SMBs) lose hours hunting for prompts across Notion docs, Slack threads, and scattered markdown files — or paying recurring monthly fees for locked cloud dashboards.
-
-**Aetheris replaces that chaos with one fast, private, interactive Control Plane on your own machine:**
-- **Instant launch (`npm start`)** — starts locally on `http://127.0.0.1:4820` with Node.js >= 18 and zero Docker containers.
-- **Full prompt transparency & real disk CRUD** — inspect, create, edit, validate (`validate-agents.js`), and save agents directly to your repository.
-- **Test before deploying** — run any of your 77 agents inside the built-in **Live Playground** using local Ollama, Anthropic, OpenAI, or the deterministic Dry-Run Inspector.
-- **Deliver faster to clients** — package custom stacks of agents, skills, and rule sets into a portable `.aetheris.json` bundle in 1 click.
+**Aetheris v4.0** is a local-first AI command center that organizes **77 specialized AI agents**, **328 workflow skills**, **99 slash commands**, and **22 rule sets** inside a fast browser interface running on `http://127.0.0.1:4820`. It provides a command palette (`Cmd+K`), an interactive prompt workbench with token and line metrics, a live agent playground supporting local **Ollama**, **Anthropic**, **OpenAI**, and offline **Dry-Run** inspection, plus a client bundle builder for exporting portable `.aetheris.json` configurations.
 
 ---
 
-## Aetheris vs. The Old Way
+## What Problem It Solves
 
-| Dimension | Aetheris v4.0 (Local-First) | Cloud AI SaaS Dashboards | Raw Prompt Folders |
-|---|---|---|---|
-| **Cost** | One-time SOL license (no recurring seats) | Recurring monthly per-seat SaaS fees | Free, but high hidden maintenance cost |
-| **Privacy & Telemetry** | **100% local (`127.0.0.1:4820`)**, zero telemetry | Prompts & context sent to vendor servers | Local, but unstructured & untracked |
-| **Setup Time** | **`npm start` in 3 seconds** (zero Docker) | Account onboarding, billing, workspace setup | Manual copy-paste across repos & docs |
-| **Live Playground** | Built-in (**Ollama**, **Anthropic**, **OpenAI**, **Dry-Run**) | Vendor-locked models & rate limits | None — switch tabs & copy-paste manually |
-| **Client Packaging** | **1-Click `.aetheris.json` Bundle Builder** | Locked inside vendor workspaces | Manual zipping and broken file paths |
-| **Ownership** | Plain Markdown & JSON in your own Git repo | Vendor lock-in & proprietary formats | Owned, but no UI, validation, or search |
+Agencies, engineering teams, and small businesses waste hours hunting for system prompts across scattered notes, docs, and chat threads—while cloud dashboards introduce recurring seat fees and external telemetry. **Aetheris** centralizes reusable AI prompts, workflows, and validation rules into one structured, searchable, Git-native local interface with zero Docker containers and zero background tracking.
 
 ---
 
-## Architecture Overview
+## Who It's For
 
-Aetheris runs as a self-contained local Control Plane on `http://127.0.0.1:4820`, reading and validating your plain-text disk assets directly and routing execution to the model provider you choose.
-
-```mermaid
-flowchart LR
-    subgraph Disk["Local Disk Assets (Git-Native)"]
-        A["77 Specialized Agents"]
-        S["328 Workflow Skills"]
-        C["99 Slash Commands"]
-        R["22 Rule Sets"]
-        M["MCP Configs & Hooks"]
-    end
-
-    CP["Aetheris Local Control Plane\nhttp://127.0.0.1:4820"]
-
-    subgraph Modules["Interactive Workspace"]
-        W["Prompt Workbench & Disk CRUD\n(validate-agents.js)"]
-        B["Bundle Builder\n(.aetheris.json Export)"]
-        P["Live Agent Playground\n(Token & Context Inspector)"]
-    end
-
-    subgraph Providers["Execution Targets"]
-        O["Ollama (Local 127.0.0.1:11434)"]
-        AN["Anthropic API"]
-        OA["OpenAI API"]
-        DR["Offline Dry-Run Inspector"]
-    end
-
-    A --> CP
-    S --> CP
-    C --> CP
-    R --> CP
-    M --> CP
-
-    CP --> W
-    CP --> B
-    CP --> P
-
-    P --> O
-    P --> AN
-    P --> OA
-    P --> DR
-```
+- **Small and medium businesses (SMBs)** automating customer support, lead qualification, operations, and content workflows.
+- **AI agencies and consultants** packaging repeatable sets of agents, skills, and rule sets into portable client bundles.
+- **Software engineers and prompt designers** reviewing code, running security audits, tuning prompts, and testing models locally.
 
 ---
 
-## Visual Panel-by-Panel Tour
+## Key Features
 
-### 1. Command Hero & Live 60 FPS 3D Companion Avatar
-The top Bento Hero gives you instant access to **Open Playground**, **`+ New Agent`**, and **Build Bundle**, paired with an interactive **60 FPS 3D-shaded companion mascot** that waves hello on load, tracks your cursor in 3D parallax, reacts to your actions, and keeps the workspace alive.
-
-![Aetheris Hero and 60 FPS 3D Companion Avatar](./assets/screenshots/01-hero-3d-avatar.png)
-
----
-
-### 2. 77 Specialized AI Agents Grid (Pin Favorites, Quick-Copy & `⌘K`)
-Every agent is organized with category filters (`Design`, `Reviewers`, `Architects`, `Build`, `Security`), instant search (`⌘K`), model indicators (`opus`, `sonnet`, `haiku`), **★ Pin to Sidebar**, and **1-click Quick-Copy** of the full system prompt directly from any card.
-
-![Aetheris 77 Specialized AI Agents Grid](./assets/screenshots/02-agents-grid.png)
+- **Command Hero & 3D Companion Avatar:** Quick launch buttons for **Open Playground**, **`+ New Agent`**, and **Build Bundle**, paired with an interactive 60 FPS cursor-tracking mascot.
+- **Searchable 77-Agent Catalog:** Filter by category (`Design`, `Reviewers`, `Architects`, `Build`, `Security`), search instantly with `Cmd+K`, pin favorites, inspect model tiers (`opus`, `sonnet`, `haiku`), and copy prompts in one click.
+- **Prompt Workbench & Validation:** Inspect live token, line, and character counts, inject objective and business context variables, and validate prompt schemas cleanly.
+- **Built-in Live Agent Playground:** Auto-detects local **Ollama (`127.0.0.1:11434`)**, **Anthropic**, or **OpenAI** providers, with a deterministic **Offline Dry-Run Inspector** for zero-cost testing.
+- **1-Click Bundle Builder:** Select specific agents, skills, and rule sets for a clinic, agency, e-commerce brand, or software repo and export them as a portable `.aetheris.json` bundle.
+- **Zero-Docker Local Execution:** Starts in seconds with `Node.js >= 18` and zero external requests in preview mode.
 
 ---
 
-### 3. Live Prompt Workbench & Real Disk CRUD
-Click any agent, skill, or command to open the **Prompt Workbench**: inspect live **token, line, and character counts**, inject your **Task / Objective** and **Business / Stack Context**, edit the prompt inline, and save changes straight to disk with automatic schema validation (`validate-agents.js`).
+## Tech Stack
 
-![Aetheris Live Prompt Workbench and CRUD Editor](./assets/screenshots/03-prompt-workbench.png)
-
----
-
-### 4. Built-in Live Agent Playground
-Test any of your **77 agents** without leaving the page. Aetheris auto-detects **local Ollama (`127.0.0.1:11434`)**, **Anthropic**, or **OpenAI** from your environment — and includes a deterministic **Local Dry-Run Inspector** so you can verify prompt loading and token budgets offline.
-
-![Aetheris Built-in Live Agent Playground](./assets/screenshots/04-agent-playground.png)
-
----
-
-### 5. 1-Click Project & Client Bundle Builder
-Building an AI automation setup for a clinic, e-commerce brand, agency, or engineering repo? Check the exact **Agents**, **Skills**, and **Rule Sets** you need, name your project, and export a clean, ready-to-deploy `.aetheris.json` package in one click.
-
-![Aetheris Project and Client Bundle Builder](./assets/screenshots/05-bundle-builder.png)
+| Layer | Technology |
+| :--- | :--- |
+| **Runtime** | Node.js `>= 18` (zero Docker, zero database setup) |
+| **Local Control Plane** | Lightweight HTTP server on `http://127.0.0.1:4820` |
+| **Frontend UI** | Static HTML5, CSS3 Bento layout, and interactive Vanilla JS |
+| **Prompt Assets** | Git-native Markdown & JSON (agents, skills, commands, rules) |
+| **Model Providers** | Ollama (local), OpenAI, Anthropic, and Offline Dry-Run Inspector |
+| **Hosting** | GitHub Pages (`main` branch static preview) |
 
 ---
 
-## Catalog Preview (77 Specialized Agents)
+## Live Demo
 
-Explore key specialist roles included in the Aetheris catalog without scrolling through 77 files:
+Explore the live interactive workspace here: **[https://annorisfdez.github.io/aetheris/](https://annorisfdez.github.io/aetheris/)**
 
-<details>
-<summary><strong>Design &amp; Brand</strong> — UI/UX systems, accessibility, brand voice, and frontend craft</summary>
-
-- `graphic-design-expert` — Minimalist Swiss/Linear/Vercel UI/UX systems, Bento grids, and design tokens
-- `brand-identity-architect` — Brand positioning, visual identity architecture, and voice compliance
-- `a11y-architect` — WCAG 2.2 accessibility architecture and component audits
-- `react-reviewer` &amp; `react-build-resolver` — React/JSX hooks, state, and Vite/Next.js build fixes
-- `vue-reviewer` — Vue.js Composition API, Pinia, and Nuxt reactivity reviews
-- `flutter-reviewer` &amp; `swift-reviewer` — Cross-platform mobile UI and native iOS code reviews
-
-</details>
-
-<details>
-<summary><strong>Prompting &amp; Growth</strong> — Prompt architecture, GitHub launches, SEO, and acquisition</summary>
-
-- `prompt-engineering-expert` — High-precision system prompts, structured evals, and token optimization
-- `github-trending-expert` — High-converting README architecture and organic open-source launch strategy
-- `viral-digital-marketing-expert` — Platform-native distribution hooks and organic growth campaigns
-- `marketing-agent` — Campaign planning, launch copy, and structured content calendars
-- `seo-specialist` — Technical SEO audits, structured data, and Core Web Vitals optimization
-
-</details>
-
-<details>
-<summary><strong>Architecture &amp; Code Review</strong> — Multi-language reviewers, planners, and ML/RAG pipelines</summary>
-
-- `architect` &amp; `code-architect` — System scalability design and codebase-aligned feature blueprints
-- `planner` &amp; `spec-miner` — Phased implementation plans and brownfield spec extraction
-- `code-reviewer`, `typescript-reviewer`, `python-reviewer`, `go-reviewer`, `rust-reviewer`, `java-reviewer`, `csharp-reviewer`, `php-reviewer`, `ruby-reviewer`, `cpp-reviewer`, `kotlin-reviewer`, `fsharp-reviewer`, `django-reviewer`, `fastapi-reviewer`
-- `database-reviewer` — PostgreSQL/Supabase schema design and query optimization
-- `rag-pipeline-reviewer` &amp; `mle-reviewer` — Chunking, reranking, RAGAS coverage, and production ML pipelines
-- `performance-optimizer`, `type-design-analyzer`, `code-explorer`, `code-simplifier`, `refactor-cleaner`
-
-</details>
-
-<details>
-<summary><strong>Security &amp; Reliability</strong> — AppSec, TDD, E2E testing, clinical safety, and OSS sanitization</summary>
-
-- `security-reviewer` — Vulnerability detection, auth checks, input validation, and secrets hygiene
-- `tdd-guide` &amp; `e2e-runner` — Test-driven workflows (80%+ coverage) and Playwright E2E suites
-- `silent-failure-hunter` &amp; `pr-test-analyzer` — Catching swallowed errors and PR test coverage gaps
-- `healthcare-reviewer` — Clinical safety, PHI compliance, and CDSS accuracy reviews
-- `network-config-reviewer` — Router/switch configuration security and correctness
-- `opensource-sanitizer` &amp; `agent-evaluator` — Secret stripping before public release and 5-axis output scoring
-
-</details>
-
-<details>
-<summary><strong>Operations &amp; Automation</strong> — Autonomous loops, harness tuning, networking, and OSS packaging</summary>
-
-- `chief-of-staff` — Multi-channel communication triage and executive drafting
-- `loop-operator` &amp; `harness-optimizer` — Safe autonomous loop execution, stall monitoring, and cost/throughput tuning
-- `network-architect`, `homelab-architect`, &amp; `network-troubleshooter` — Multi-site networking and OSI-layer diagnosis
-- `opensource-forker` &amp; `opensource-packager` — Forking, sanitizing, and packaging open-source releases
-- `build-error-resolver` (+ Go, Rust, Java, C++, Kotlin, Swift, Dart, Django, PyTorch resolvers)
-- `doc-updater`, `docs-lookup`, `comment-analyzer`, `commit-reviewer`, `conversation-analyzer`
-
-</details>
-
-> Try the live interactive catalog right now in your browser: **[https://annorisfdez.github.io/aetheris/](https://annorisfdez.github.io/aetheris/)**
+**What to try:**
+1. Press **`Cmd+K`** (or use the filter tabs) to browse the **77 specialized AI agents** across Design, Security, Architecture, and Review roles.
+2. Open any agent in the **Prompt Workbench** to inspect live token counts and test context injection.
+3. Switch to the **Agent Playground** and **Bundle Builder** to preview dry-run execution and assemble a custom `.aetheris.json` setup.
 
 ---
 
-## Quick Start (3 Seconds)
+## How to Install & Run Locally
 
 ```bash
 git clone https://github.com/annorisfdez/aetheris.git
@@ -219,36 +100,48 @@ cd aetheris
 npm start
 ```
 
-Open **`http://127.0.0.1:4820`** in your browser.  
-Press **`⌘K`** for the Command Palette, **`1`–`7`** to jump between tabs, or **`?`** for all keyboard shortcuts.
+Open **`http://127.0.0.1:4820`** in your browser. Press **`Cmd+K`** for the Command Palette, **`1`–`7`** to switch views, or **`?`** to view keyboard shortcuts.
+
+> **Note:** The public repository runs in preview mode (`AETHERIS_EDITION=preview`) with zero external requests and zero API keys required.
 
 ---
 
-## Public Preview vs. Full Licensed Repository
+## Key Screenshots
 
-| Capability | Public Preview (`aetheris`) | Full Licensed Edition (`aetheris-pro`) |
-|---|---|---|
-| Local Control Plane UI (`http://127.0.0.1:4820`) | Included | Included |
-| Interactive 60 FPS 3D Companion Avatar | Included | Included |
-| 77 Agents, 328 Skills, 99 Commands, 22 Rule Sets | Preview Snippets (`[LOCKED]`) | **100% Complete Untruncated Prompts** |
-| Real CRUD (Create / Edit / Save / Delete to Disk) | Locked (`HTTP 402`) | **Fully Unlocked** |
-| 1-Click Bundle Builder Export (`.aetheris.json`) | Locked (`HTTP 402`) | **Fully Unlocked** |
-| Live Agent Playground & MCP/Hook Switches | Preview Mode | **Full Production Prompts** |
-| Private GitHub Repository Download Access | No | **Yes — Full Private Repo Access** |
+### Command Hero & Agent Catalog
+
+| Command Hero & 3D Companion Avatar | 77 Specialized AI Agents Grid |
+| :---: | :---: |
+| <img src="./assets/screenshots/01-hero-3d-avatar.png" alt="Aetheris Command Hero and 3D Companion Avatar" width="420" /> | <img src="./assets/screenshots/02-agents-grid.png" alt="Aetheris 77 Specialized AI Agents Grid" width="420" /> |
+
+### Prompt Workbench, Playground & Bundle Builder
+
+| Live Prompt Workbench | Built-in Agent Playground |
+| :---: | :---: |
+| <img src="./assets/screenshots/03-prompt-workbench.png" alt="Aetheris Live Prompt Workbench" width="420" /> | <img src="./assets/screenshots/04-agent-playground.png" alt="Aetheris Live Agent Playground" width="420" /> |
+
+<div align="center">
+  <p><strong>1-Click Project &amp; Client Bundle Builder</strong></p>
+  <img src="./assets/screenshots/05-bundle-builder.png" alt="Aetheris Bundle Builder" width="680" />
+</div>
 
 ---
 
-## Roadmap
+## What I Learned Building It
 
-- **v4.0 (Live Now):** Local-first Control Plane (`127.0.0.1:4820`), 77 specialized agents, 328 skills, 99 commands, 22 rule sets, Prompt Workbench + Disk CRUD, Live Playground (`Ollama` / `Anthropic` / `OpenAI` / `Dry-Run`), 1-Click `.aetheris.json` Bundle Builder, and static GitHub Pages interactive preview.
-- **v4.1 (Next):** Side-by-side prompt diffing in the Playground, saved multi-agent preset chains, and one-click `.aetheris.json` bundle import validation.
-- **v4.2 (Planned):** Local evaluation runner with pass/fail scorecards per agent, expanded MCP server templates, and team Git-sync presets for agencies and SMBs.
+- **Designing local-first developer UX:** Keeping startup under three seconds with native `Node.js` and plain Markdown/JSON files makes browsing and editing prompts noticeably faster than cloud dashboards.
+- **Building a safe preview boundary:** Supporting both an interactive GitHub Pages static preview and a local server preview mode cleanly demonstrates every panel without requiring user credentials.
+- **Token-aware prompt inspection:** Displaying real-time character, line, and estimated token counts inside the workbench helps keep multi-agent system prompts disciplined and cost-effective.
+- **Keyboard-first productivity:** Adding `Cmd+K` search, numeric tab shortcuts, and card-level quick copy turns a large prompt library into a daily command tool.
 
 ---
 
-## Documentation & Licensing
+## Project Status & Future Improvements
 
-- **Live Interactive Demo:** [https://annorisfdez.github.io/aetheris/](https://annorisfdez.github.io/aetheris/)
-- **Complete Technical & Operations Manual:** [docs/DOCUMENTATION.md](./docs/DOCUMENTATION.md)
-- **GitHub Trending 7-Day Launch Playbook:** [docs/GITHUB-TRENDING-PLAYBOOK.md](./docs/GITHUB-TRENDING-PLAYBOOK.md)
-- **Dual-Edition License Terms:** [LICENSING.md](./LICENSING.md)
+**Current status:** v4.0 is live on GitHub Pages and runnable locally on `http://127.0.0.1:4820` with the full interactive UI, 77-agent catalog preview, workbench, playground, and bundle builder.
+
+**Planned improvements:**
+- Side-by-side **prompt diffing** inside the Live Agent Playground.
+- Saved **multi-agent preset chains** for recurring agency and SMB workflows.
+- One-click **`.aetheris.json` bundle import validation** and schema reporting.
+- Local **evaluation scorecards** for benchmarking agent output consistency across models.
